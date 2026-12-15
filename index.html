@@ -48,18 +48,20 @@ body.viaje #pE svg.lin path,body.viaje #pL svg.lin path{filter:none}
 .fs small{font-family:'Mano';font-size:15px;font-weight:bold;opacity:.9;margin-left:3px}
 .fw{font-family:'Mano';font-size:18px;font-weight:bold;opacity:.95;width:130px;text-align:right}
 .fw b,.fw i{font-weight:normal;font-style:normal}
-#pT .wall{max-width:1000px}
-#lista{margin-top:6px;white-space:nowrap}
-.colt{display:inline-block;vertical-align:top;width:470px;margin-right:16px;white-space:normal}
-.colt:last-child{margin-right:0}
-#pT .fila{margin:1px 4px 0}
-#pT .fp{font-size:19px;width:40px}
-#pT .fila.r1 .fp{font-size:22px}
-#pT .fn{font-size:20px;width:190px}
-#pT .fs{font-size:17px;width:78px}
-#pT .fs small{font-size:13px}
-#pT .fw{font-size:15px;width:92px}
-.fr{font-family:'Marker',Impact,sans-serif;font-size:17px;width:58px;text-align:right;opacity:.95}
+#pT.pant{overflow-y:auto;overflow-x:hidden}
+#pT .wall{max-width:720px;padding-top:30px;padding-bottom:10px}
+#pT .tt{font-size:28px}
+#lista{margin-top:2px}
+#pT .fila{margin:0 4px;height:21px;overflow:hidden}
+#pT .fila span{line-height:21px;height:21px;vertical-align:top}
+#pT .fp{font-size:16px;width:40px}
+#pT .fila.r1 .fp{font-size:18px}
+#pT .fn{font-size:18px;width:260px}
+#pT .fs{font-size:15px;width:90px}
+#pT .fs small{font-size:12px}
+#pT .fw{font-size:14px;width:116px}
+.fr{font-family:'Marker',Impact,sans-serif;font-size:15px;width:66px;text-align:right;opacity:.95}
+#pT .upd{margin-top:8px}
 .upd{font-family:'Elite',monospace;font-size:13px;letter-spacing:1px;opacity:.85;margin:14px 8px 0}
 .vacio{font-family:'Mano';font-size:22px;margin:14px 8px}
 .nav{position:fixed;top:14px;right:24px;font-family:'Mano','Segoe Print',cursive;font-size:20px;font-weight:bold;z-index:5;-webkit-transform:rotate(-2deg);transform:rotate(-2deg);text-shadow:0 0 3px rgba(0,0,0,.85),1px 2px 0 rgba(0,0,0,.6)}
@@ -285,16 +287,6 @@ function ir(n){mover(n,true);try{history.replaceState(null,"","#"+PANT[n]);}catc
 (function(){var h=(location.hash||"").replace("#",""),n=0;for(var i=0;i<PANT.length;i++)if(PANT[i]==h)n=i;actual=n;mover(n,false);})();
 window.onresize=function(){mover(actual,false);};
 
-function columnasTop(){
-  var L=document.getElementById("lista");if(!L||L.getAttribute("data-col"))return;
-  var f=[],k,h=L.children;for(k=0;k<h.length;k++)if(/(^| )fila( |$)/.test(h[k].className))f.push(h[k]);
-  if(f.length<=10)return;
-  var mitad=Math.ceil(f.length/2),c1=document.createElement("div"),c2=document.createElement("div");
-  c1.className=c2.className="colt";
-  for(k=0;k<f.length;k++)(k<mitad?c1:c2).appendChild(f[k]);
-  L.innerHTML="";L.appendChild(c1);L.appendChild(c2);L.setAttribute("data-col","1");
-}
-columnasTop();
 function initE(){
 // ---- arma el bracket con los DATOS (arriba). Sirve para 4, 8, 16 o 32 equipos ----
 function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
